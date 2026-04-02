@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digiron — Portfolio · Your Extended Marketing Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+/* ── TOKENS ─────────────────────────────────── */
+:root{
+  --p:#FF2D6F;
+  --o:#FF6B35;
+  --grad:linear-gradient(135deg,#FF2D6F,#FF6B35);
+  --dk:#111827;
+  --dk2:#1F2937;
+  --tx:#111827;
+  --tx2:#6B7280;
+  --tx3:#9CA3AF;
+  --bg:#FFFFFF;
+  --bg2:#F9FAFB;
+  --bg3:#F3F4F6;
+  --bd:#E5E7EB;
+  --r:10px;
+  --f:'Poppins',sans-serif;
+  --sh:0 4px 24px rgba(0,0,0,.07);
+  --sh2:0 8px 48px rgba(0,0,0,.13);
+  --nav:70px;
+}
+
+/* ── RESET ──────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#f1f1f1}
+::-webkit-scrollbar-thumb{background:var(--p);border-radius:2px}
+a{text-decoration:none}
+input,textarea,button,select{font-family:var(--f)}
+
+/* ── SCROLL PROGRESS ────────────────────────── */
+#prog{position:fixed;top:0;left:0;height:3px;z-index:9999;background:var(--grad);width:0%}
+
+/* ── REVEAL ─────────────────────────────────── */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.15s}
+.rv.d3{transition-delay:.22s}.rv.d4{transition-delay:.29s}.rv.d5{transition-delay:.36s}
+.rv-l{opacity:0;transform:translateX(-24px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(24px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.rv-r.in{opacity:1;transform:none}
+
+/* ── LAYOUT ─────────────────────────────────── */
+.wrap{max-width:1160px;margin:0 auto;padding:0 60px}
+.sp{padding:88px 0}
+.sp-sm{padding:64px 0}
+.div{height:1px;background:var(--bd);max-width:1160px;margin:0 auto}
+
+/* ── SHARED ─────────────────────────────────── */
+.tag{display:inline-flex;align-items:center;gap:7px;background:#FFF0F5;border:1px solid #FFB3CC;border-radius:40px;padding:5px 14px 5px 8px;font-size:11px;color:var(--p);font-weight:600;letter-spacing:.04em}
+.tag-dot{width:6px;height:6px;border-radius:50%;background:var(--p);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--p);text-transform:uppercase;margin-bottom:12px}
+.hl-grad{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hl-o{color:var(--o)}
+
+/* ── BUTTONS ─────────────────────────────────── */
+.btn-p{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:8px;background:var(--grad);color:#fff;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:opacity .18s,transform .18s}
+.btn-p:hover{opacity:.88;transform:translateY(-1px)}
+.btn-d{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:8px;background:var(--dk);color:#fff;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:background .18s}
+.btn-d:hover{background:var(--dk2)}
+.btn-o{display:inline-flex;align-items:center;gap:6px;padding:12px 24px;border-radius:8px;background:transparent;color:var(--tx);font-size:14px;font-weight:500;border:2px solid var(--bd);cursor:pointer;transition:all .18s}
+.btn-o:hover{border-color:var(--p);color:var(--p)}
+
+/* ══════════════════════════════════════════════ */
+/* NAV                                           */
+/* ══════════════════════════════════════════════ */
+.nav{
+  position:fixed;top:3px;inset-inline:0;z-index:200;
+  padding:15px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bd);
+  transition:box-shadow .3s;
+}
+.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.07)}
+.nav-logo{font-weight:800;font-size:22px;color:var(--tx);letter-spacing:.01em}
+.nav-logo span{color:var(--p)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:13px;font-weight:500;color:var(--tx2);transition:color .2s}
+.nav-links a:hover{color:var(--tx)}
+.nav-cta{padding:9px 22px!important;border-radius:7px;background:var(--grad)!important;color:#fff!important;font-size:13px!important;font-weight:600!important;transition:opacity .18s!important}
+.nav-cta:hover{opacity:.85!important;color:#fff!important}
+
+/* ══════════════════════════════════════════════ */
+/* HERO                                          */
+/* ══════════════════════════════════════════════ */
+.hero-section{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 60px 80px;max-width:1160px;margin:0 auto;gap:60px;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background-image:radial-gradient(var(--bd) 1px,transparent 1px);
+  background-size:28px 28px;opacity:.45;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,black 0%,transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,black 0%,transparent 70%);
+}
+.hero-left{flex:1;min-width:0}
+.hero-h1{font-size:clamp(38px,5.2vw,64px);font-weight:900;line-height:1.05;letter-spacing:-.04em;color:var(--tx);margin-bottom:18px}
+.hero-sub{font-size:16px;color:var(--tx2);line-height:1.72;max-width:490px;margin-bottom:36px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.hst{background:var(--bg);padding:18px 20px}
+.hst-l{font-size:10px;color:var(--tx3);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.hst-v{font-size:26px;font-weight:800;color:var(--tx);line-height:1}
+.hst-v em{font-style:normal;color:var(--p)}
+
+/* Hero right panel */
+.hero-right{flex-shrink:0;width:340px}
+.results-card{background:var(--bg);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh2);overflow:hidden}
+.rc-header{padding:14px 20px;background:var(--grad);display:flex;align-items:center;gap:8px}
+.rc-header-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);animation:blink 1.5s ease-in-out infinite}
+.rc-header span{font-size:12px;font-weight:600;color:#fff;letter-spacing:.06em}
+.rc-body{padding:4px 0}
+.rc-item{padding:14px 20px;border-bottom:1px solid var(--bd)}
+.rc-item:last-child{border-bottom:none}
+.rc-brand-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.rc-brand{font-size:11px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em}
+.rc-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:#F0FDF4;color:#16A34A}
+.rc-metric{font-size:22px;font-weight:800;color:var(--tx);letter-spacing:-.02em;margin-bottom:8px}
+.rc-bar{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-bottom:4px}
+.rc-fill{height:100%;border-radius:3px;background:var(--grad);width:0%;transition:width 1.2s cubic-bezier(.16,1,.3,1) .4s}
+.rc-fill.go{/* width set by attribute */}
+.rc-label{font-size:11px;color:var(--tx3);font-weight:500}
+.rc-footer{padding:14px 20px;background:var(--bg2);display:flex;align-items:center;justify-content:space-between}
+.rc-footer span{font-size:11px;color:var(--tx3);font-weight:500}
+.rc-footer-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;background:#FFF0F5;color:var(--p)}
+
+/* ══════════════════════════════════════════════ */
+/* MARQUEE                                       */
+/* ══════════════════════════════════════════════ */
+.marquee-strip{background:var(--dk);padding:14px 0;overflow:hidden}
+.marquee-inner{display:flex;gap:0;animation:marquee 30s linear infinite;width:max-content}
+.marquee-item{font-size:12px;font-weight:600;color:rgba(255,255,255,.3);padding:0 28px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-right:1px solid rgba(255,255,255,.07)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══════════════════════════════════════════════ */
+/* SERVICES                                      */
+/* ══════════════════════════════════════════════ */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:36px}
+.svc-card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:18px 16px;transition:border-color .2s,box-shadow .2s,transform .2s;cursor:default}
+.svc-card:hover{border-color:var(--p);box-shadow:0 4px 20px rgba(255,45,111,.08);transform:translateY(-3px)}
+.svc-icon{font-size:22px;margin-bottom:10px;display:block}
+.svc-name{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:3px}
+.svc-desc{font-size:11px;color:var(--tx3);line-height:1.5}
+
+/* ══════════════════════════════════════════════ */
+/* CASE STUDIES — STACKING CARDS                 */
+/* ══════════════════════════════════════════════ */
+.cs-outer{
+  background:var(--bg2);
+  position:relative;
+}
+.cs-hdr-area{
+  max-width:1160px;margin:0 auto;padding:72px 60px 0;
+}
+.cs-hdr-row{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:36px}
+.cs-h2-big{font-size:clamp(28px,3.8vw,48px);font-weight:900;letter-spacing:-.04em;color:var(--tx)}
+.cs-counter{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;color:var(--tx3);
+}
+.cs-counter-pips{display:flex;gap:6px}
+.cs-pip{width:28px;height:3px;border-radius:2px;background:var(--bd);transition:background .4s,width .4s}
+.cs-pip.active{background:var(--p);width:40px}
+
+/* Sticky viewport */
+.cs-sticky-vp{
+  position:sticky;
+  top:var(--nav);
+  height:calc(100vh - var(--nav));
+  overflow:hidden;
+}
+
+/* Individual card */
+.sc-card{
+  position:absolute;
+  top:16px;bottom:16px;left:60px;right:60px;
+  background:#fff;
+  border-radius:20px;
+  box-shadow:var(--sh2);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  overflow:hidden;
+  border:1px solid var(--bd);
+  transform:translateY(110%);
+  transform-origin:top center;
+  will-change:transform,opacity;
+  transition:box-shadow .3s;
+}
+.sc-card:hover{box-shadow:0 16px 64px rgba(0,0,0,.15)}
+
+/* Card LEFT */
+.sc-left{
+  padding:48px 48px 40px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;
+}
+.sc-cat{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--p);margin-bottom:20px;
+}
+.sc-cat::before{content:'';width:16px;height:2px;background:var(--grad);border-radius:1px}
+.sc-brand-name{font-size:13px;font-weight:600;color:var(--tx3);margin-bottom:8px;letter-spacing:.04em}
+.sc-metric{font-size:clamp(36px,4vw,56px);font-weight:900;letter-spacing:-.04em;color:var(--tx);line-height:1;margin-bottom:6px}
+.sc-metric span{color:var(--p)}
+.sc-period{font-size:13px;font-weight:500;color:var(--tx2);margin-bottom:24px}
+.sc-body{font-size:14px;color:var(--tx2);line-height:1.72;flex:1;margin-bottom:28px}
+.sc-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.sc-chip{display:inline-block;font-size:11px;font-weight:600;padding:5px 14px;border-radius:40px;background:#FFF0F5;color:var(--p);border:1px solid #FFB3CC}
+.sc-link{font-size:12px;font-weight:600;color:var(--p);display:flex;align-items:center;gap:5px;transition:gap .2s}
+.sc-link:hover{gap:8px}
+
+/* Card RIGHT — Visual panel */
+.sc-right{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.sc-right-inner{
+  position:relative;z-index:1;
+  text-align:center;padding:32px;width:100%;
+}
+.sc-ghost{
+  position:absolute;
+  bottom:-20px;right:-20px;
+  font-size:clamp(80px,12vw,140px);
+  font-weight:900;
+  letter-spacing:-.06em;
+  color:rgba(255,255,255,.1);
+  line-height:1;
+  user-select:none;
+  pointer-events:none;
+}
+.sc-icon{font-size:36px;margin-bottom:16px;display:block}
+.sc-vis-headline{font-size:14px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:24px;letter-spacing:.04em}
+.sc-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc-mini{
+  background:rgba(255,255,255,.12);
+  border-radius:10px;padding:12px 10px;
+  border:1px solid rgba(255,255,255,.15);
+}
+.sc-mini strong{display:block;font-size:18px;font-weight:800;color:#fff;line-height:1;margin-bottom:3px}
+.sc-mini small{font-size:10px;color:rgba(255,255,255,.65);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+
+/* Card number indicator (bottom center) */
+.sc-card-num{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  font-size:11px;font-weight:700;color:var(--tx3);
+  display:flex;align-items:center;gap:6px;
+}
+
+/* After last card, inline CTA */
+.cs-post-cta{
+  max-width:1160px;margin:0 auto;
+  padding:0 60px 72px;
+}
+.cs-cta-bar{
+  background:#fff;border:1px solid var(--bd);border-radius:12px;
+  padding:22px 32px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  box-shadow:var(--sh);
+}
+
+/* ══════════════════════════════════════════════ */
+/* PORTFOLIO                                     */
+/* ══════════════════════════════════════════════ */
+.port-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 28px}
+.port-tab{font-size:12px;font-weight:500;padding:6px 16px;border-radius:40px;border:1px solid var(--bd);background:var(--bg);color:var(--tx2);cursor:pointer;font-family:var(--f);transition:all .18s}
+.port-tab:hover{border-color:var(--p);color:var(--p)}
+.port-tab.on{background:var(--dk);color:#fff;border-color:var(--dk);font-weight:600}
+.port-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px}
+.port-card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .22s;cursor:default}
+.port-card:hover{border-color:#ddd;transform:translateY(-3px);box-shadow:var(--sh)}
+.port-thumb{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.port-info{padding:10px 13px;border-top:1px solid var(--bd);background:var(--bg)}
+.port-name{font-size:12px;font-weight:600;color:var(--tx);margin-bottom:2px}
+.port-svc{font-size:10px;color:var(--tx3);font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+.th-web{background:#EFF6FF;color:#2563EB}.th-cont{background:#F0FDF4;color:#16A34A}
+.th-ads{background:#FFF7ED;color:#EA580C}.th-ugc{background:#FDF4FF;color:#9333EA}
+.th-pr{background:#F0FDFA;color:#0D9488}.th-seo{background:#FEFCE8;color:#CA8A04}
+.th-perf{background:#FFF0F5;color:var(--p)}.th-ai{background:#F5F3FF;color:#7C3AED}
+
+/* ══════════════════════════════════════════════ */
+/* TEAM                                          */
+/* ══════════════════════════════════════════════ */
+.team-bg{background:var(--bg2)}
+.team-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
+.team-card{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:24px 16px 20px;text-align:center;transition:border-color .2s,box-shadow .2s,transform .22s}
+.team-card:hover{border-color:var(--p);box-shadow:0 4px 20px rgba(255,45,111,.07);transform:translateY(-3px)}
+.team-av{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;margin:0 auto 14px;border:3px solid var(--bg)}
+.team-name{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:4px}
+.team-role{font-size:10px;color:var(--tx3);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+/* ══════════════════════════════════════════════ */
+/* CTA + LEAD FORM                               */
+/* ══════════════════════════════════════════════ */
+.cta-section{background:var(--dk);position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(255,45,111,.12) 0%,transparent 70%);pointer-events:none}
+.cta-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.cta-eyebrow{color:var(--p)!important;margin-bottom:14px}
+.cta-h2{font-size:clamp(34px,4.5vw,56px);font-weight:900;letter-spacing:-.04em;color:#fff;line-height:1.0;margin-bottom:18px}
+.cta-sub{font-size:15px;color:rgba(255,255,255,.5);line-height:1.76;margin-bottom:28px;max-width:400px}
+.cta-points{display:flex;flex-direction:column;gap:10px}
+.cta-pt{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.65);font-weight:500}
+.cta-pt::before{content:'✓';width:20px;height:20px;border-radius:50%;background:rgba(255,45,111,.2);color:var(--p);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cta-urgency{display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,53,.12);border:1px solid rgba(255,107,53,.25);border-radius:6px;padding:10px 14px;margin-top:24px;font-size:12px;color:var(--o);font-weight:600}
+.cta-urgency::before{content:'⚡';font-size:14px}
+.lead-form{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:32px}
+.form-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:6px}
+.form-sub{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.form-label{font-size:11px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase}
+.form-input{padding:12px 14px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:14px;font-family:var(--f);transition:border-color .2s;outline:none}
+.form-input::placeholder{color:rgba(255,255,255,.25)}
+.form-input:focus{border-color:var(--p)}
+.form-select{padding:12px 14px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6);font-size:14px;font-family:var(--f);outline:none;cursor:pointer;appearance:none;transition:border-color .2s}
+.form-select option{background:var(--dk);color:#fff}
+.form-select:focus{border-color:var(--p)}
+.form-submit{width:100%;padding:14px;border-radius:8px;background:var(--grad);color:#fff;border:none;font-size:15px;font-weight:700;font-family:var(--f);cursor:pointer;transition:opacity .2s,transform .18s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+.form-submit:hover{opacity:.88;transform:translateY(-1px)}
+.form-note{font-size:11px;color:rgba(255,255,255,.25);text-align:center;margin-top:12px}
+
+/* ══════════════════════════════════════════════ */
+/* FOOTER + FLOAT                                */
+/* ══════════════════════════════════════════════ */
+.footer{background:var(--dk2);border-top:1px solid rgba(255,255,255,.05);padding:24px 60px;display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-weight:800;font-size:16px;color:rgba(255,255,255,.3)}
+.footer-logo span{color:var(--p)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:rgba(255,255,255,.25);font-weight:500;transition:color .2s}
+.footer-links a:hover{color:rgba(255,255,255,.5)}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.2)}
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:500;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .2s,box-shadow .2s}
+.wa-float:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.5)}
+.wa-float svg{width:28px;height:28px;fill:#fff}
+
+/* ══════════════════════════════════════════════ */
+/* RESPONSIVE                                    */
+/* ══════════════════════════════════════════════ */
+@media(max-width:900px){
+  .hero-section{flex-direction:column;gap:40px;padding:110px 24px 60px}
+  .hero-right{width:100%}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .team-row{grid-template-columns:repeat(3,1fr)}
+  .cta-inner{grid-template-columns:1fr}
+  .sc-card{grid-template-columns:1fr;left:20px;right:20px}
+  .sc-right{display:none}
+}
+@media(max-width:768px){
+  .nav{padding:14px 20px}
+  .nav-links a:not(.nav-cta){display:none}
+  .wrap{padding:0 20px}
+  .sp{padding:60px 0}
+  .sp-sm{padding:48px 0}
+  .sc-card{left:14px;right:14px}
+  .cs-hdr-area{padding:60px 20px 0}
+  .cs-post-cta{padding:0 20px 60px}
+  .team-row{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .footer{padding:20px 24px;flex-direction:column;gap:8px;text-align:center}
+  .footer-links{justify-content:center;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- ═══════════ NAV ════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="https://digiron.in" class="nav-logo">Digi<span>ron</span></a>
+  <div class="nav-links">
+    <a href="#results">Results</a>
+    <a href="#work">Work</a>
+    <a href="#team">Team</a>
+    <a href="#contact" class="nav-cta">Book Free Call →</a>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════════════════════ -->
+<div style="overflow:hidden">
+<div class="hero-section">
+  <div class="hero-left">
+    <div class="tag rv" style="margin-bottom:24px">
+      <span class="tag-dot"></span>Extended Marketing Team · 50+ Brands
+    </div>
+    <h1 class="hero-h1 rv d1">We Don't Just Run<br><span class="hl-grad">Campaigns.</span><br>We Grow Brands.</h1>
+    <p class="hero-sub rv d2">Your dedicated marketing team — strategy, execution, and results under one roof. No bloated agencies. No scattered freelancers. Just pure, measurable growth.</p>
+    <div class="hero-ctas rv d3">
+      <a href="#contact" class="btn-p">Book Free 15-min Call →</a>
+      <a href="#results" class="btn-o">See Real Results ↓</a>
+    </div>
+    <div class="hero-stats rv d4">
+      <div class="hst"><p class="hst-l">Brands Scaled</p><p class="hst-v"><span class="ctr" data-t="50">0</span><em>+</em></p></div>
+      <div class="hst"><p class="hst-l">Years Expertise</p><p class="hst-v"><span class="ctr" data-t="5">0</span><em>+</em></p></div>
+      <div class="hst"><p class="hst-l">Budget Managed</p><p class="hst-v">$<span class="ctr" data-t="3">0</span><em>M+</em></p></div>
+    </div>
+  </div>
+  <div class="hero-right rv-r">
+    <div class="results-card">
+      <div class="rc-header"><div class="rc-header-dot"></div><span>LIVE RESULTS SNAPSHOT</span></div>
+      <div class="rc-body">
+        <div class="rc-item">
+          <div class="rc-brand-row"><span class="rc-brand">Deodap India</span><span class="rc-badge">E-commerce</span></div>
+          <div class="rc-metric">₹7 Cr <span style="font-size:13px;color:var(--tx2);font-weight:500">/month</span></div>
+          <div class="rc-bar"><div class="rc-fill" data-w="94"></div></div>
+          <div class="rc-label">Consistent monthly revenue</div>
+        </div>
+        <div class="rc-item">
+          <div class="rc-brand-row"><span class="rc-brand">Satinder Sartaaj</span><span class="rc-badge">Events</span></div>
+          <div class="rc-metric">5,000 <span style="font-size:13px;color:var(--tx2);font-weight:500">tickets</span></div>
+          <div class="rc-bar"><div class="rc-fill" data-w="100"></div></div>
+          <div class="rc-label">Sold out in 5 days</div>
+        </div>
+        <div class="rc-item">
+          <div class="rc-brand-row"><span class="rc-brand">Dr. Anushka Madaan</span><span class="rc-badge">Healthcare</span></div>
+          <div class="rc-metric">500<span style="font-size:16px;color:var(--tx3)"> → </span>13k</div>
+          <div class="rc-bar"><div class="rc-fill" data-w="86"></div></div>
+          <div class="rc-label">Instagram followers in 90 days</div>
+        </div>
+      </div>
+      <div class="rc-footer"><span>Updated Apr 2025</span><span class="rc-footer-badge">+50 More Wins</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ MARQUEE ════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="mq"></div>
+</div>
+
+<!-- ═══════════ SERVICES ══════════════════════ -->
+<section class="sp-sm" id="services">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+      <div>
+        <p class="eyebrow rv">What We Do</p>
+        <h2 class="rv d1" style="font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.03em;color:var(--tx);line-height:1.15;margin-bottom:14px">One team.<br><span class="hl-grad">Every channel.</span></h2>
+        <p class="rv d2" style="font-size:14px;color:var(--tx2);line-height:1.75;max-width:420px;margin-bottom:24px">From day one, you get a full marketing team — not a freelancer juggling five clients. We own your growth across every front.</p>
+        <a href="#contact" class="btn-p rv d3" style="display:inline-flex">Get Your Free Audit →</a>
+      </div>
+      <div>
+        <div class="svc-grid rv d1">
+          <div class="svc-card"><span class="svc-icon">🎯</span><p class="svc-name">Performance Marketing</p><p class="svc-desc">Meta, Google, YouTube ads</p></div>
+          <div class="svc-card"><span class="svc-icon">🌐</span><p class="svc-name">Web Development</p><p class="svc-desc">Shopify, WordPress, CRO</p></div>
+          <div class="svc-card"><span class="svc-icon">📱</span><p class="svc-name">Social Media</p><p class="svc-desc">Content + community mgmt</p></div>
+          <div class="svc-card"><span class="svc-icon">🔍</span><p class="svc-name">SEO</p><p class="svc-desc">Organic growth at scale</p></div>
+          <div class="svc-card"><span class="svc-icon">🎥</span><p class="svc-name">Content & UGC</p><p class="svc-desc">Video, reels, shoots</p></div>
+          <div class="svc-card"><span class="svc-icon">🏷️</span><p class="svc-name">Brand Identity</p><p class="svc-desc">Logo, design systems</p></div>
+          <div class="svc-card"><span class="svc-icon">📣</span><p class="svc-name">PR & Influencer</p><p class="svc-desc">Press, collaborations</p></div>
+          <div class="svc-card"><span class="svc-icon">🤖</span><p class="svc-name">AI & Automation</p><p class="svc-desc">Scale with smart tech</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CASE STUDIES — STACKING CARDS                                  -->
+<!-- Each card slides up from bottom, stacks on top of previous    -->
+<!-- Last card → normal scroll continues to next section           -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="cs-outer" id="csSection">
+
+  <!-- Header stays above sticky zone -->
+  <div class="cs-hdr-area">
+    <p class="eyebrow rv">Results That Speak</p>
+    <div class="cs-hdr-row rv d1">
+      <h2 class="cs-h2-big">Numbers don't lie.</h2>
+      <div class="cs-counter">
+        <span id="csCount">1</span><span style="color:var(--bd)">/</span><span>5</span>
+        <div class="cs-counter-pips" id="csPips">
+          <div class="cs-pip active"></div><div class="cs-pip"></div>
+          <div class="cs-pip"></div><div class="cs-pip"></div><div class="cs-pip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky viewport — cards live here -->
+  <div class="cs-sticky-vp" id="csStickyVp">
+
+    <!-- CARD 1: Satinder Sartaaj -->
+    <div class="sc-card" id="scCard0">
+      <div class="sc-left">
+        <div>
+          <p class="sc-cat">Events · Performance Marketing</p>
+          <p class="sc-brand-name">Satinder Sartaaj</p>
+          <p class="sc-metric">5,000<span>+</span></p>
+          <p class="sc-period">tickets sold in just 5 days</p>
+          <p class="sc-body">Sold out a major live concert in under a week. We deployed precision Meta and Google campaigns, activated micro-influencers in key cities, and built retargeting funnels that converted fence-sitters within 48 hours.</p>
+        </div>
+        <div class="sc-bottom">
+          <span class="sc-chip">Performance Marketing</span>
+          <a href="#contact" class="sc-link">Get similar results <span>→</span></a>
+        </div>
+      </div>
+      <div class="sc-right" style="background:linear-gradient(145deg,#FF2D6F 0%,#FF6B35 100%)">
+        <div class="sc-ghost">5K</div>
+        <div class="sc-right-inner">
+          <span class="sc-icon">🎵</span>
+          <p class="sc-vis-headline">FULL HOUSE · EVERY SEAT SOLD</p>
+          <div class="sc-mini-grid">
+            <div class="sc-mini"><strong>5</strong><small>Days</small></div>
+            <div class="sc-mini"><strong>100%</strong><small>Sellout</small></div>
+            <div class="sc-mini"><strong>5,000</strong><small>Tickets</small></div>
+            <div class="sc-mini"><strong>3×</strong><small>ROAS</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Sbooch -->
+    <div class="sc-card" id="scCard1">
+      <div class="sc-left">
+        <div>
+          <p class="sc-cat">D2C · Launch Strategy</p>
+          <p class="sc-brand-name">Sbooch</p>
+          <p class="sc-metric">1,000</p>
+          <p class="sc-period">bottles sold in 15 days of launch</p>
+          <p class="sc-body">Brand new beverage, zero market presence. We built the launch playbook from scratch — brand identity, ad creatives, influencer seeding, and a performance funnel that hit 1,000 units in the first 15 days of going live.</p>
+        </div>
+        <div class="sc-bottom">
+          <span class="sc-chip">Full-Funnel Launch</span>
+          <a href="#contact" class="sc-link">Get similar results <span>→</span></a>
+        </div>
+      </div>
+      <div class="sc-right" style="background:linear-gradient(145deg,#10B981 0%,#059669 100%)">
+        <div class="sc-ghost">1K</div>
+        <div class="sc-right-inner">
+          <span class="sc-icon">🧃</span>
+          <p class="sc-vis-headline">ZERO TO MARKET · 15 DAYS</p>
+          <div class="sc-mini-grid">
+            <div class="sc-mini"><strong>15</strong><small>Days</small></div>
+            <div class="sc-mini"><strong>0→1k</strong><small>Units Sold</small></div>
+            <div class="sc-mini"><strong>D2C</strong><small>Launch</small></div>
+            <div class="sc-mini"><strong>4.2×</strong><small>ROAS</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: Dr. Anushka Madaan -->
+    <div class="sc-card" id="scCard2">
+      <div class="sc-left">
+        <div>
+          <p class="sc-cat">Healthcare · Social Media Growth</p>
+          <p class="sc-brand-name">Dr. Anushka Madaan</p>
+          <p class="sc-metric">500 <span style="font-size:28px">→</span> 13k</p>
+          <p class="sc-period">Instagram followers in 90 days</p>
+          <p class="sc-body">A healthcare professional with massive expertise but a dormant social presence. We built a content strategy around educational reels, positioned her as a thought leader, and grew her account 26× in just three months.</p>
+        </div>
+        <div class="sc-bottom">
+          <span class="sc-chip">Social Media</span>
+          <a href="#contact" class="sc-link">Get similar results <span>→</span></a>
+        </div>
+      </div>
+      <div class="sc-right" style="background:linear-gradient(145deg,#3B82F6 0%,#1D4ED8 100%)">
+        <div class="sc-ghost">13K</div>
+        <div class="sc-right-inner">
+          <span class="sc-icon">👩‍⚕️</span>
+          <p class="sc-vis-headline">THOUGHT LEADER IN 90 DAYS</p>
+          <div class="sc-mini-grid">
+            <div class="sc-mini"><strong>90</strong><small>Days</small></div>
+            <div class="sc-mini"><strong>26×</strong><small>Growth</small></div>
+            <div class="sc-mini"><strong>500→</strong><small>13,000</small></div>
+            <div class="sc-mini"><strong>↑</strong><small>Enquiries</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Deodap India -->
+    <div class="sc-card" id="scCard3">
+      <div class="sc-left">
+        <div>
+          <p class="sc-cat">E-commerce · Performance + CRO</p>
+          <p class="sc-brand-name">Deodap India</p>
+          <p class="sc-metric"><span>₹</span>7 Cr</p>
+          <p class="sc-period">revenue per month, consistently</p>
+          <p class="sc-body">Not a one-time spike — a sustained, repeatable ₹7 crore every single month. We built the entire performance engine: creatives, audience strategy, funnel optimisation, and CRO on the storefront. Month after month.</p>
+        </div>
+        <div class="sc-bottom">
+          <span class="sc-chip">Performance + CRO</span>
+          <a href="#contact" class="sc-link">Get similar results <span>→</span></a>
+        </div>
+      </div>
+      <div class="sc-right" style="background:linear-gradient(145deg,#8B5CF6 0%,#6D28D9 100%)">
+        <div class="sc-ghost">₹7CR</div>
+        <div class="sc-right-inner">
+          <span class="sc-icon">🛒</span>
+          <p class="sc-vis-headline">CONSISTENT REVENUE ENGINE</p>
+          <div class="sc-mini-grid">
+            <div class="sc-mini"><strong>₹7Cr</strong><small>/ Month</small></div>
+            <div class="sc-mini"><strong>Every</strong><small>Month</small></div>
+            <div class="sc-mini"><strong>Full</strong><small>Funnel</small></div>
+            <div class="sc-mini"><strong>CRO</strong><small>Optimised</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5: Kiwoo -->
+    <div class="sc-card" id="scCard4">
+      <div class="sc-left">
+        <div>
+          <p class="sc-cat">Kids · Shopify + CRO</p>
+          <p class="sc-brand-name">Kiwoo</p>
+          <p class="sc-metric" style="font-size:clamp(28px,3.5vw,44px)">Sales Growth ↑</p>
+          <p class="sc-period">consistent upward trajectory</p>
+          <p class="sc-body">A premium kids' stationery brand with a slow-converting store and untapped ad potential. We rebuilt the Shopify UX, fixed conversion leaks, and launched targeted campaigns — turning browsers into buyers consistently.</p>
+        </div>
+        <div class="sc-bottom">
+          <span class="sc-chip">Shopify + CRO</span>
+          <a href="#contact" class="sc-link">Get similar results <span>→</span></a>
+        </div>
+      </div>
+      <div class="sc-right" style="background:linear-gradient(145deg,#14B8A6 0%,#0F766E 100%)">
+        <div class="sc-ghost">↑</div>
+        <div class="sc-right-inner">
+          <span class="sc-icon">✏️</span>
+          <p class="sc-vis-headline">CONVERSION RATE OPTIMISED</p>
+          <div class="sc-mini-grid">
+            <div class="sc-mini"><strong>↑</strong><small>CVR</small></div>
+            <div class="sc-mini"><strong>↓</strong><small>Bounce Rate</small></div>
+            <div class="sc-mini"><strong>Shopify</strong><small>Rebuild</small></div>
+            <div class="sc-mini"><strong>CRO</strong><small>Audited</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /cs-sticky-vp -->
+
+  <!-- Spacer — JS sets height for scroll room -->
+  <div id="csSpacer"></div>
+
+  <!-- Post-case-study inline CTA -->
+  <div class="cs-post-cta">
+    <div class="cs-cta-bar rv">
+      <div>
+        <p style="font-size:15px;font-weight:700;color:var(--tx);margin-bottom:2px">Want results like these for your brand?</p>
+        <p style="font-size:13px;color:var(--tx2)">We onboard select brands every month. Slots are limited.</p>
+      </div>
+      <a href="#contact" class="btn-p">Claim Your Free Audit →</a>
+    </div>
+  </div>
+
+</div><!-- /cs-outer -->
+
+<div class="div"></div>
+
+<!-- ═══════════ PORTFOLIO ════════════════════ -->
+<section class="sp-sm" id="work">
+  <div class="wrap">
+    <p class="eyebrow rv">Our Work</p>
+    <h2 class="rv d1" style="font-size:clamp(26px,3.2vw,40px);font-weight:800;letter-spacing:-.03em;color:var(--tx)">Browse by Service</h2>
+    <div class="port-tabs rv d1" id="tabs">
+      <button class="port-tab on" data-f="all">All Work</button>
+      <button class="port-tab" data-f="web">Web Dev</button>
+      <button class="port-tab" data-f="cont">Content</button>
+      <button class="port-tab" data-f="ads">Ads</button>
+      <button class="port-tab" data-f="ugc">UGC</button>
+      <button class="port-tab" data-f="pr">PR</button>
+      <button class="port-tab" data-f="seo">SEO</button>
+      <button class="port-tab" data-f="perf">Performance</button>
+      <button class="port-tab" data-f="ai">AI</button>
+    </div>
+    <div class="port-grid" id="pgrid"></div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- ═══════════ TEAM ═════════════════════════ -->
+<div class="team-bg">
+<section class="sp-sm" id="team">
+  <div class="wrap">
+    <p class="eyebrow rv">The Crew</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+      <h2 class="rv d1" style="font-size:clamp(26px,3.2vw,40px);font-weight:800;letter-spacing:-.03em;color:var(--tx)">Your Extended Team</h2>
+      <p class="rv d2" style="font-size:13px;color:var(--tx2);max-width:360px;line-height:1.65">Every member owns a specific role. Pure experts working as your in-house squad.</p>
+    </div>
+    <div class="team-row">
+      <div class="team-card rv d1"><div class="team-av" style="background:#DBEAFE;color:#1D4ED8;box-shadow:0 0 0 3px #EFF6FF">AM</div><p class="team-name">Adarsh Mishra</p><p class="team-role">Project Manager</p></div>
+      <div class="team-card rv d2"><div class="team-av" style="background:#FEF9C3;color:#A16207;box-shadow:0 0 0 3px #FEFCE8">HN</div><p class="team-name">Harsh Negi</p><p class="team-role">Creative Head</p></div>
+      <div class="team-card rv d3"><div class="team-av" style="background:#DCFCE7;color:#15803D;box-shadow:0 0 0 3px #F0FDF4">AS</div><p class="team-name">Aman Sharma</p><p class="team-role">Creative Head</p></div>
+      <div class="team-card rv d4"><div class="team-av" style="background:#FFE4E6;color:#BE123C;box-shadow:0 0 0 3px #FFF1F2">AK</div><p class="team-name">Akash Saini</p><p class="team-role">Web Developer</p></div>
+      <div class="team-card rv d5"><div class="team-av" style="background:#F3E8FF;color:#7E22CE;box-shadow:0 0 0 3px #FAF5FF">SS</div><p class="team-name">Shivani Singh</p><p class="team-role">Content Writer</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════ CTA + LEAD FORM ══════════════ -->
+<div class="cta-section" id="contact">
+<section class="sp">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div>
+        <p class="eyebrow cta-eyebrow rv">Let's Work Together</p>
+        <h2 class="cta-h2 rv d1">Ready to<br><span class="hl-grad">Scale?</span></h2>
+        <p class="cta-sub rv d2">Book a free 15-minute strategy call. We'll audit your current marketing and show you exactly where the growth is hiding.</p>
+        <div class="cta-points rv d3">
+          <span class="cta-pt">Free brand & ad account audit</span>
+          <span class="cta-pt">Custom 90-day growth roadmap</span>
+          <span class="cta-pt">No contracts, no hidden fees</span>
+          <span class="cta-pt">Direct conversation with our senior team</span>
+        </div>
+        <div class="cta-urgency rv d4">Only 3 onboarding slots left this month</div>
+      </div>
+      <div class="rv d2">
+        <div class="lead-form">
+          <p class="form-title">Book Your Free Strategy Call</p>
+          <p class="form-sub">We'll reach out within 24 hours</p>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" type="text" id="fname" placeholder="Rahul Sharma"></div>
+            <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" type="tel" id="fphone" placeholder="+91 98765 43210"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Business Name</label><input class="form-input" type="text" id="fbiz" placeholder="Your Brand / Company"></div>
+          <div class="form-group">
+            <label class="form-label">Monthly Marketing Budget</label>
+            <select class="form-select" id="fbudget">
+              <option value="">Select your budget range</option>
+              <option>Under ₹50k / month</option>
+              <option>₹50k – ₹2L / month</option>
+              <option>₹2L – ₹5L / month</option>
+              <option>₹5L+ / month</option>
+            </select>
+          </div>
+          <button class="form-submit" onclick="submitLead()">🚀 Book My Free Strategy Call</button>
+          <p class="form-note">No spam. No commitments. Just real conversations about growth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer class="footer">
+  <span class="footer-logo">Digi<span>ron</span></span>
+  <div class="footer-links">
+    <a href="https://digiron.in/about-us/">About</a>
+    <a href="https://digiron.in/blog/">Blog</a>
+    <a href="https://digiron.in/contact-us/">Contact</a>
+    <a href="https://www.instagram.com/digironindia">Instagram</a>
+    <a href="https://www.linkedin.com/company/digironind/">LinkedIn</a>
+  </div>
+  <span class="footer-copy">© 2025 Digiron India Pvt Ltd</span>
+</footer>
+
+<a class="wa-float" href="https://wa.me/917700000977?text=Hi%20Digiron!%20I%20visited%20your%20portfolio%20and%20want%20to%20discuss%20growing%20my%20brand." target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.533 5.851L.057 23.428c-.068.261.017.537.22.709.141.118.314.179.49.179.074 0 .149-.01.222-.032l5.878-1.544A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.834 9.834 0 01-5.028-1.378l-.36-.214-3.735.981.998-3.648-.235-.375A9.82 9.82 0 012.182 12c0-5.419 4.399-9.818 9.818-9.818 5.419 0 9.818 4.399 9.818 9.818 0 5.419-4.399 9.818-9.818 9.818z"/></svg>
+</a>
+
+<script>
+/* ═══════════════════════════════════════════════
+   STACKING CARDS — SCROLL ENGINE
+   ═══════════════════════════════════════════════ */
+const SCROLL_PER_CARD = 600; // px of scroll per card transition
+const CARD_COUNT      = 5;
+const NAV_H           = 70;
+
+let section, stickyVp, spacer, cards, pips, countEl;
+let rafId = null;
+let lastScrolled = -1;
+
+function initCards() {
+  section  = document.getElementById('csSection');
+  stickyVp = document.getElementById('csStickyVp');
+  spacer   = document.getElementById('csSpacer');
+  cards    = [...document.querySelectorAll('.sc-card')];
+  pips     = [...document.querySelectorAll('.cs-pip')];
+  countEl  = document.getElementById('csCount');
+
+  // Give the spacer enough height for all card transitions
+  spacer.style.height = (CARD_COUNT * SCROLL_PER_CARD) + 'px';
+
+  // Set first card visible immediately (no JS delay)
+  cards[0].style.transform = 'translateY(0)';
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+}
+
+function onScroll() {
+  if (rafId) return;
+  rafId = requestAnimationFrame(() => { rafId = null; tick(); });
+}
+
+function tick() {
+  const rect = section.getBoundingClientRect();
+  const hdrH = section.querySelector('.cs-hdr-area').offsetHeight;
+
+  // How far we've scrolled past the sticky activation point
+  // Sticky activates when: rect.top + hdrH = NAV_H
+  // → scrolled = NAV_H - hdrH - rect.top = -(rect.top - NAV_H + hdrH)
+  const scrolled = -(rect.top - NAV_H + hdrH);
+
+  if (scrolled === lastScrolled) return;
+  lastScrolled = scrolled;
+
+  if (scrolled < 0) {
+    // Before section — show card 0, hide rest
+    applyCard(0, 0, scrolled);
+    return;
+  }
+
+  const rawIdx  = scrolled / SCROLL_PER_CARD;
+  const currIdx = Math.min(Math.floor(rawIdx), CARD_COUNT - 1);
+  const prog    = rawIdx - Math.floor(rawIdx); // 0–1 progress to next card
+
+  applyCard(currIdx, prog, scrolled);
+  updateCounter(currIdx);
+}
+
+function applyCard(currIdx, prog, scrolled) {
+  const isAfterAll = scrolled > CARD_COUNT * SCROLL_PER_CARD;
+
+  cards.forEach((card, i) => {
+    let tx = 0, ty = 0, scale = 1, opacity = 1, zi = 0;
+
+    if (i < currIdx) {
+      // PAST — stacked behind, scale & shift up slightly
+      const depth  = currIdx - i;
+      const extraD = isAfterAll ? 0 : depth + prog; // smoothly deepen as next comes in
+      scale   = Math.max(1 - extraD * 0.025, 0.88);
+      ty      = -extraD * 15; // px shift up
+      opacity = Math.max(1 - extraD * 0.1, 0.45);
+      zi      = i + 1;
+    } else if (i === currIdx && !isAfterAll) {
+      // CURRENT — slightly compress as next slides over it
+      scale   = 1 - prog * 0.025;
+      ty      = -prog * 15;
+      opacity = 1 - prog * 0.1;
+      zi      = CARD_COUNT + 1;
+    } else if (i === currIdx + 1 && !isAfterAll) {
+      // NEXT — sliding up from below
+      const ty_pct = (1 - prog) * 100;
+      card.style.transform = `translateY(${ty_pct}%)`;
+      card.style.opacity   = '1';
+      card.style.zIndex    = CARD_COUNT + 2;
+      return;
+    } else if (isAfterAll && i === CARD_COUNT - 1) {
+      // LAST CARD after all scrolling done — fully visible
+      zi = CARD_COUNT + 1;
+    } else if (i > currIdx + 1) {
+      // FUTURE — hidden below
+      card.style.transform = 'translateY(110%)';
+      card.style.opacity   = '1';
+      card.style.zIndex    = i;
+      return;
+    }
+
+    card.style.transform = `scale(${scale}) translateY(${ty}px)`;
+    card.style.opacity   = String(opacity);
+    card.style.zIndex    = String(zi);
+  });
+}
+
+function updateCounter(idx) {
+  if (!countEl) return;
+  const display = Math.min(idx + 1, CARD_COUNT);
+  countEl.textContent = display;
+  pips.forEach((p, i) => p.classList.toggle('active', i <= idx));
+}
+
+/* ═══════════════════════════════════════════════
+   PORTFOLIO FILTER
+   ═══════════════════════════════════════════════ */
+const PD=[
+  {b:'Kozylook',f:'web',t:'Web Dev',c:'th-web'},
+  {b:'Augussto',f:'web',t:'Web Dev',c:'th-web'},
+  {b:'Kiwoo',f:'web',t:'Web Dev',c:'th-web'},
+  {b:'Manaaki Healthcare',f:'cont',t:'Content',c:'th-cont'},
+  {b:'Celestique Life',f:'cont',t:'Content',c:'th-cont'},
+  {b:'PHOLLD',f:'cont',t:'Content',c:'th-cont'},
+  {b:'Fabspin Dry',f:'cont',t:'Content',c:'th-cont'},
+  {b:'Vrinda Fertility',f:'ads',t:'Ads',c:'th-ads'},
+  {b:'Satinder Sartaaj',f:'ads',t:'Ads',c:'th-ads'},
+  {b:'Muscle Flame',f:'ads',t:'Ads',c:'th-ads'},
+  {b:'Aroma Sphere',f:'ugc',t:'UGC',c:'th-ugc'},
+  {b:'Nivve',f:'ugc',t:'UGC',c:'th-ugc'},
+  {b:'Unbeaten',f:'ugc',t:'UGC',c:'th-ugc'},
+  {b:'Hillwoods',f:'pr',t:'PR',c:'th-pr'},
+  {b:'APU',f:'pr',t:'PR',c:'th-pr'},
+  {b:'Anushka Madaan',f:'seo',t:'SEO',c:'th-seo'},
+  {b:'Varakriti',f:'seo',t:'SEO',c:'th-seo'},
+  {b:'Deodap India',f:'perf',t:'Performance',c:'th-perf'},
+  {b:'Kozylook',f:'perf',t:'Performance',c:'th-perf'},
+  {b:'Muscle Flame',f:'perf',t:'Performance',c:'th-perf'},
+  {b:'Fact2Maze',f:'ai',t:'AI',c:'th-ai'},
+];
+function initials(s){return s.split(' ').slice(0,2).map(w=>w[0].toUpperCase()).join('')}
+function renderPort(f){
+  const g=document.getElementById('pgrid'),seen=new Set();
+  const items=(f==='all'?PD:PD.filter(p=>p.f===f)).filter(p=>{const k=p.b+p.f;if(seen.has(k))return false;seen.add(k);return true});
+  g.innerHTML=items.map(p=>`<div class="port-card"><div class="port-thumb ${p.c}">${initials(p.b)}</div><div class="port-info"><p class="port-name">${p.b}</p><p class="port-svc">${p.t}</p></div></div>`).join('');
+}
+document.getElementById('tabs').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-f]');if(!btn)return;
+  document.querySelectorAll('.port-tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');renderPort(btn.dataset.f);
+});
+renderPort('all');
+
+/* ═══════════════════════════════════════════════
+   MARQUEE BUILD
+   ═══════════════════════════════════════════════ */
+const brands=['Kozylook','Augussto','Manaaki Healthcare','Vrinda Fertility','Muscle Flame','Deodap India','Satinder Sartaaj','Fact2Maze','Aroma Sphere','Hillwoods','PHOLLD','APU','Kiwoo','Varakriti','Unbeaten'];
+const mq=document.getElementById('mq');
+const mqHtml=brands.map(b=>`<span class="marquee-item">${b} <span style="opacity:.3">·</span></span>`).join('');
+mq.innerHTML=mqHtml+mqHtml; // duplicate for seamless loop
+
+/* ═══════════════════════════════════════════════
+   SCROLL PROGRESS + NAV
+   ═══════════════════════════════════════════════ */
+const prog=document.getElementById('prog');
+const navEl=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  const st=document.documentElement.scrollTop;
+  const sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  prog.style.width=(st/sh*100)+'%';
+  navEl.classList.toggle('scrolled',st>60);
+},{passive:true});
+
+/* ═══════════════════════════════════════════════
+   COUNTER ANIMATION
+   ═══════════════════════════════════════════════ */
+function animateCounter(el){
+  const target=+el.dataset.t,dur=1400;
+  const step=Math.max(Math.floor(dur/target),16);
+  let cur=0;
+  const t=setInterval(()=>{cur=Math.min(cur+1,target);el.textContent=cur;if(cur>=target)clearInterval(t);},step);
+}
+
+/* ═══════════════════════════════════════════════
+   INTERSECTION OBSERVER
+   ═══════════════════════════════════════════════ */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('.ctr').forEach(animateCounter);
+  });
+},{threshold:0.08});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>obs.observe(el));
+
+// Hero stats counter
+const statObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.ctr').forEach(animateCounter)});
+},{threshold:0.5});
+const statsEl=document.querySelector('.hero-stats');
+if(statsEl)statObs.observe(statsEl);
+
+// Results card bars
+const rcObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    setTimeout(()=>{
+      e.target.querySelectorAll('.rc-fill').forEach((f,i)=>{
+        setTimeout(()=>{ f.style.width=(f.dataset.w||'80')+'%'; },i*200);
+      });
+    },300);
+  });
+},{threshold:0.4});
+const rcEl=document.querySelector('.results-card');
+if(rcEl)rcObs.observe(rcEl);
+
+/* ═══════════════════════════════════════════════
+   LEAD FORM
+   ═══════════════════════════════════════════════ */
+function submitLead(){
+  const name=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('fphone').value.trim();
+  const biz=document.getElementById('fbiz').value.trim();
+  const budget=document.getElementById('fbudget').value;
+  if(!name||!phone){alert('Please fill in your name and phone number.');return;}
+  const msg=`Hi Digiron! 👋\n\nI want to book a free strategy call.\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Business:* ${biz||'—'}\n*Budget:* ${budget||'—'}\n\nPlease reach out at your earliest!`;
+  window.open('https://wa.me/917700000977?text='+encodeURIComponent(msg),'_blank');
+}
+
+/* ═══════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', initCards);
+</script>
+</body>
+</html>
